@@ -1,6 +1,6 @@
 import 'package:chess/chess.dart' as chesslib;
 import 'package:equatable/equatable.dart';
-import 'package:flutter_chess/models/user_model.dart';
+import 'package:scrambitflutter2/models/user_model.dart';
 
 class Game extends Equatable {
   final Map<String, User> players;

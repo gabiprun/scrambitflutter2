@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_chess/screens/create_game_screen.dart';
-import 'package:flutter_chess/screens/invites_screen.dart';
-import 'package:flutter_chess/screens/lounge_screen.dart';
+import 'package:scrambitflutter2/screens/create_game_screen.dart';
+import 'package:scrambitflutter2/screens/invites_screen.dart';
+import 'package:scrambitflutter2/screens/lounge_screen.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});

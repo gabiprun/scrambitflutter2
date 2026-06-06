@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_chess/screens/game_screen.dart';
+import 'package:scrambitflutter2/screens/game_screen.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../blocs/room_cubit/room_cubit.dart';
@@ -66,7 +66,7 @@ class _RoomDetailScreenState extends State<RoomDetailScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Icon(
+                  FaIcon(
                     FontAwesomeIcons.chessBoard,
                     size: 100.0,
                     color: Colors.blue,

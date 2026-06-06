@@ -144,6 +144,8 @@ class _GameScreenState extends State<GameScreen> {
                         SizedBox(height: 20.0),
                         SimpleChessBoard(
                           fen: game.fen,
+                          onTap: ({required String cellCoordinate}) {},
+                          cellHighlights: const {},
                           blackSideAtBottom: myColor == 'black',
                           whitePlayerType: myColor == 'white'
                               ? PlayerType.human

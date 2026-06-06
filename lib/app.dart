@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_chess/screens/main_screen.dart';
-import 'package:flutter_chess/screens/registration_screen.dart';
-import 'package:flutter_chess/screens/room_detail_screen.dart';
+import 'package:scrambitflutter2/screens/main_screen.dart';
+import 'package:scrambitflutter2/screens/registration_screen.dart';
+import 'package:scrambitflutter2/screens/room_detail_screen.dart';
 
 class ChessApp extends StatelessWidget {
   ChessApp({super.key});
@@ -10,7 +10,7 @@ class ChessApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter Chess',
+      title: 'Scrambit Flutter 2',
       theme: ThemeData(
         appBarTheme: AppBarTheme(
           backgroundColor: Colors.blue,

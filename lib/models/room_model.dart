@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_chess/models/user_model.dart';
-import 'package:flutter_chess/services/firebase_RTDB_service.dart';
+import 'package:scrambitflutter2/models/user_model.dart';
+import 'package:scrambitflutter2/services/firebase_RTDB_service.dart';
 import 'package:uuid/uuid.dart';
 
 import 'game_model.dart';

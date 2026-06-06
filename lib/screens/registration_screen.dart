@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_chess/blocs/user_cubit/user_cubit.dart';
+import 'package:scrambitflutter2/blocs/user_cubit/user_cubit.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -21,7 +21,7 @@ class RegistrationScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Icon(
+              FaIcon(
                 FontAwesomeIcons.solidChessRook,
                 size: 100.0,
                 color: Colors.blue,

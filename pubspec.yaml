@@ -1,5 +1,5 @@
-name: flutter_chess
-description: "A new Flutter project."
+name: scrambitflutter2
+description: "Scrambit Flutter 2 — based on cenk-idris/flutter_chess, adapted for Scrambit."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -40,13 +40,14 @@ dependencies:
   equatable: ^2.0.5
   uuid: ^4.4.0
   firebase_database: ^11.0.3
-  font_awesome_flutter: ^10.7.0
+  font_awesome_flutter: ^11.0.0
   chess: ^0.8.1
   simple_chess_board: ^1.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  firebase_core_platform_interface: ^6.0.0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

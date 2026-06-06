@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_chess/blocs/user_cubit/user_cubit.dart';
-import 'package:flutter_chess/blocs/user_cubit/user_cubit.dart';
-import 'package:flutter_chess/screens/room_detail_screen.dart';
+import 'package:scrambitflutter2/blocs/user_cubit/user_cubit.dart';
+import 'package:scrambitflutter2/blocs/user_cubit/user_cubit.dart';
+import 'package:scrambitflutter2/screens/room_detail_screen.dart';
 
 import '../blocs/lounge_cubit/lounge_cubit.dart';
 import '../models/room_model.dart';

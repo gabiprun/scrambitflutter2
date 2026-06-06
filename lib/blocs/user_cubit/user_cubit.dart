@@ -4,7 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter_chess/services/firebase_RTDB_service.dart';
+import 'package:scrambitflutter2/services/firebase_RTDB_service.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../models/invite_model.dart';

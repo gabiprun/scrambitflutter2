@@ -5,7 +5,7 @@ import 'package:equatable/equatable.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_database/ui/utils/stream_subscriber_mixin.dart';
-import 'package:flutter_chess/services/firebase_RTDB_service.dart';
+import 'package:scrambitflutter2/services/firebase_RTDB_service.dart';
 import 'package:meta/meta.dart';
 import 'package:chess/chess.dart' as chesslib;
 import 'package:simple_chess_board/simple_chess_board.dart';

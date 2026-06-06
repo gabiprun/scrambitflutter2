@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_chess/blocs/user_cubit/user_cubit.dart';
-import 'package:flutter_chess/screens/room_detail_screen.dart';
+import 'package:scrambitflutter2/blocs/user_cubit/user_cubit.dart';
+import 'package:scrambitflutter2/screens/room_detail_screen.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:uuid/uuid.dart';
 
@@ -26,7 +26,7 @@ class CreateGameScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Icon(
+              FaIcon(
                 FontAwesomeIcons.solidChessKnight,
                 size: 100.0,
                 color: Colors.blue,
