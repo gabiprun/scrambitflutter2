@@ -12,6 +12,7 @@ class Room extends Equatable {
   final String roomId;
   final User? guest;
   final Game? game;
+  final String gameVariant;
   final DatabaseService _databaseService = DatabaseService();
 
   Room({
@@ -20,6 +21,7 @@ class Room extends Equatable {
     required this.roomId,
     this.guest,
     this.game,
+    this.gameVariant = 'standard',
   });
 
   factory Room.fromRTDB(Map<String, dynamic> data) {
@@ -46,6 +48,7 @@ class Room extends Equatable {
       roomName: roomName,
       roomId: roomId,
       game: game,
+      gameVariant: data['game_variant'] as String? ?? 'standard',
     );
   }
 
@@ -56,6 +59,7 @@ class Room extends Equatable {
     String? roomId,
     User? guest,
     Game? game,
+    String? gameVariant,
   }) {
     return Room(
       owner: owner ?? this.owner,
@@ -63,6 +67,7 @@ class Room extends Equatable {
       roomId: roomId ?? this.roomId,
       guest: guest ?? this.guest,
       game: game ?? this.game,
+      gameVariant: gameVariant ?? this.gameVariant,
     );
   }
 
@@ -73,9 +78,10 @@ class Room extends Equatable {
       'room_id': roomId,
       'guest': guest?.toJson(includeColor: false),
       'game': game?.toJson(),
+      'game_variant': gameVariant,
     };
   }
 
   @override
-  List<Object?> get props => [owner, roomName, roomId, guest, game];
+  List<Object?> get props => [owner, roomName, roomId, guest, game, gameVariant];
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "237453017027",
+    "project_id": "scrambitflutter2",
+    "storage_bucket": "scrambitflutter2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:237453017027:android:ad8328306b72a4d43c0776",
+        "android_client_info": {
+          "package_name": "com.scrambit.scrambitflutter2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOnH1Qjdm8sbf92Bo5GJxygXaS-NQp0QQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

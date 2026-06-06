@@ -7,6 +7,39 @@ import '../blocs/room_cubit/room_cubit.dart';
 import '../blocs/user_cubit/user_cubit.dart';
 import '../models/room_model.dart';
 
+class _VariantBadge extends StatelessWidget {
+  final String variant;
+
+  const _VariantBadge({required this.variant});
+
+  static const Map<String, String> _labels = {
+    'standard': 'Standard',
+    'scrambit': 'Scrambit',
+    'chaos': 'Chaos',
+    'superChaos': 'Super Chaos',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final label = _labels[variant] ?? variant;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      decoration: BoxDecoration(
+        color: Colors.blue.shade700,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+}
+
 class GameScreen extends StatefulWidget {
   final Room room;
 
@@ -90,6 +123,13 @@ class _GameScreenState extends State<GameScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Game Board'),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(24.0),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 6.0),
+            child: _VariantBadge(variant: widget.room.gameVariant),
+          ),
+        ),
       ),
       body: BlocBuilder<UserCubit, UserState>(
         builder: (context, userState) {

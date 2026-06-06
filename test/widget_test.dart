@@ -9,6 +9,7 @@ import 'package:scrambitflutter2/app.dart';
 import 'package:scrambitflutter2/blocs/lounge_cubit/lounge_cubit.dart';
 import 'package:scrambitflutter2/blocs/room_cubit/room_cubit.dart';
 import 'package:scrambitflutter2/blocs/user_cubit/user_cubit.dart';
+import 'package:scrambitflutter2/screens/create_game_screen.dart';
 
 Widget buildTestApp() {
   return MultiBlocProvider(
@@ -18,6 +19,19 @@ Widget buildTestApp() {
       BlocProvider(create: (_) => RoomCubit()),
     ],
     child: ChessApp(),
+  );
+}
+
+/// Pumps CreateGameScreen in isolation with required BLoC providers.
+Widget buildCreateGameScreen() {
+  return MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => UserCubit()),
+      BlocProvider(create: (_) => RoomCubit()),
+    ],
+    child: MaterialApp(
+      home: CreateGameScreen(),
+    ),
   );
 }
 
@@ -55,5 +69,25 @@ void main() {
 
     final MaterialApp app = tester.widget(find.byType(MaterialApp));
     expect(app.title, 'Scrambit Flutter 2');
+  });
+
+  testWidgets('Create game screen shows variant dropdown with all 4 options',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(buildCreateGameScreen());
+    await tester.pump();
+
+    // The dropdown itself should be present
+    expect(find.byType(DropdownButtonFormField<String>), findsOneWidget);
+
+    // The default value label should be visible
+    expect(find.text('Standard'), findsOneWidget);
+
+    // Open the dropdown to see all options
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Scrambit'), findsOneWidget);
+    expect(find.text('Chaos'), findsOneWidget);
+    expect(find.text('Super Chaos'), findsOneWidget);
   });
 }

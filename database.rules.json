@@ -1,0 +1,14 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth == null || auth != null",
+        ".write": "auth == null || auth != null"
+      }
+    },
+    "rooms": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "scrambitflutter2",
+          "appId": "1:237453017027:android:ad8328306b72a4d43c0776",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "scrambitflutter2",
+          "appId": "1:237453017027:ios:79af3b5d47b03bb03c0776",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "scrambitflutter2",
+          "configurations": {
+            "android": "1:237453017027:android:ad8328306b72a4d43c0776",
+            "ios": "1:237453017027:ios:79af3b5d47b03bb03c0776",
+            "web": "1:237453017027:web:9f0ab617287c778e3c0776"
+          }
+        }
+      }
+    }
+  },
+  "database": {
+    "rules": "database.rules.json"
+  }
+}

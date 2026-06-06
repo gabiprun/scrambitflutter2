@@ -9,10 +9,29 @@ import '../blocs/room_cubit/room_cubit.dart';
 import '../models/room_model.dart';
 import '../models/user_model.dart';
 
-class CreateGameScreen extends StatelessWidget {
+class CreateGameScreen extends StatefulWidget {
   CreateGameScreen({super.key});
 
+  @override
+  State<CreateGameScreen> createState() => _CreateGameScreenState();
+}
+
+class _CreateGameScreenState extends State<CreateGameScreen> {
   final TextEditingController _roomNameController = TextEditingController();
+  String _selectedVariant = 'standard';
+
+  static const Map<String, String> _variantLabels = {
+    'standard': 'Standard',
+    'scrambit': 'Scrambit',
+    'chaos': 'Chaos',
+    'superChaos': 'Super Chaos',
+  };
+
+  @override
+  void dispose() {
+    _roomNameController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,9 +58,29 @@ class CreateGameScreen extends StatelessWidget {
                       hintText: 'Enter room name',
                     ),
                   ),
-                  SizedBox(
-                    height: 20.0,
+                  SizedBox(height: 20.0),
+                  DropdownButtonFormField<String>(
+                    key: const Key('variantDropdown'),
+                    initialValue: _selectedVariant,
+                    decoration: const InputDecoration(
+                      labelText: 'Game Variant',
+                      border: OutlineInputBorder(),
+                    ),
+                    items: _variantLabels.entries
+                        .map(
+                          (e) => DropdownMenuItem<String>(
+                            value: e.key,
+                            child: Text(e.value),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (value) {
+                      if (value != null) {
+                        setState(() => _selectedVariant = value);
+                      }
+                    },
                   ),
+                  SizedBox(height: 20.0),
                   Row(
                     children: [
                       Expanded(
@@ -79,6 +118,7 @@ class CreateGameScreen extends StatelessWidget {
                                     owner: user,
                                     roomName: roomName,
                                     roomId: Uuid().v4(),
+                                    gameVariant: _selectedVariant,
                                   );
                                   context.read<RoomCubit>().createRoom(room);
                                 } else {

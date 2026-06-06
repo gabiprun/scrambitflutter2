@@ -10,6 +10,7 @@ class Game extends Equatable {
   final bool isCheckmate;
   final bool isDraw;
   final User? winner;
+  final String gameVariant;
 
   const Game({
     required this.players,
@@ -19,6 +20,7 @@ class Game extends Equatable {
     this.isCheckmate = false,
     this.isDraw = false,
     this.winner,
+    this.gameVariant = 'standard',
   });
 
   factory Game.fromRTDB(Map<String, dynamic> data) {
@@ -47,6 +49,7 @@ class Game extends Equatable {
       isCheckmate: data['game']['is_checkmate'],
       isDraw: data['game']['is_draw'],
       winner: winner,
+      gameVariant: data['game']['game_variant'] as String? ?? 'standard',
     );
 
     //data[roomId]['game']
@@ -60,6 +63,7 @@ class Game extends Equatable {
     bool? isCheckmate,
     bool? isDraw,
     User? winner,
+    String? gameVariant,
   }) {
     return Game(
       players: players ?? this.players,
@@ -69,6 +73,7 @@ class Game extends Equatable {
       isCheckmate: isCheckmate ?? this.isCheckmate,
       isDraw: isDraw ?? this.isDraw,
       winner: winner ?? this.winner,
+      gameVariant: gameVariant ?? this.gameVariant,
     );
   }
 
@@ -82,6 +87,7 @@ class Game extends Equatable {
         'is_checkmate': isCheckmate,
         'is_draw': isDraw,
         'winner': winner?.toJson(includeColor: false),
+        'game_variant': gameVariant,
       };
     } on Exception catch (e) {
       print('Game.toJson Exceptio?: ${e.toString()}');
@@ -91,5 +97,5 @@ class Game extends Equatable {
 
   @override
   List<Object?> get props =>
-      [players, status, currentMove, fen, isCheckmate, isDraw, winner];
+      [players, status, currentMove, fen, isCheckmate, isDraw, winner, gameVariant];
 }

@@ -13,6 +13,7 @@ import 'package:simple_chess_board/simple_chess_board.dart';
 import '../../models/game_model.dart';
 import '../../models/room_model.dart';
 import '../../models/user_model.dart';
+import '../../utils/scrambit_variants.dart';
 
 part 'room_state.dart';
 
@@ -156,6 +157,8 @@ class RoomCubit extends Cubit<RoomState> {
     final player2 = room.guest!;
     player1.color = 'white';
     player2.color = 'black';
+    final String startingFen =
+        ScrambitVariants.generateFen(room.gameVariant);
     Game newGame = Game(
       players: {
         'player1': player1,
@@ -163,7 +166,8 @@ class RoomCubit extends Cubit<RoomState> {
       },
       status: 'started',
       currentMove: 'white',
-      fen: chesslib.Chess.DEFAULT_POSITION,
+      fen: startingFen,
+      gameVariant: room.gameVariant,
     );
     final gameAddedRoom = room.copyWith(game: newGame);
     await _databaseService.updateRoomInDB(gameAddedRoom);
